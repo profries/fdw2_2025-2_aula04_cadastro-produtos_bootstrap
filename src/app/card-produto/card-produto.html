@@ -1,7 +1,9 @@
-<div>
-    <img src="/imagem.png" alt="produto" class="img_card">
-    <div class="container">
-        <h3>{{produto.nome}}</h3>
-        <p>{{produto.preco}}</p>
+<div class="card shadow">
+    <div class="card-header">
+        <img src="/imagem.png" alt="produto" class="card-img-top">
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">{{produto.nome}}</h5>
+        <p class="card-text">R$ {{produto.preco}}</p>
     </div>
 </div>

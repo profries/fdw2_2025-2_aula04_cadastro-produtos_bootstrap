@@ -1,29 +1,36 @@
-<h2>Formulário de Produtos</h2>
+<div class="container">
+    <h2>Formulário de Produtos</h2>
 
-<div>
-    <label for="id">ID:</label>
-    <input type="number" [(ngModel)]="produto.id" id="id">
-    <br />
+    <div>
+        <div class="mb-3">
+            <label for="id" class="form-label">ID:</label>
+            <input type="number" [(ngModel)]="produto.id" 
+                id="id" class="form-control" placeholder="id..">
+        </div>
+        <div class="mb-3">
+            <label for="nome" class="form-label">NOME:</label>
+            <input type="text" [(ngModel)]="produto.nome" 
+                id="nome" class="form-control" placeholder="nome..">
+        </div>
+        
+        <div class="mb-3">
+            <label for="preco" class="form-label">PRECO:</label>
+            <input type="number" [(ngModel)]="produto.preco" 
+                id="preco" class="form-control" placeholder="preco..">
+        </div>
 
-    <label for="nome">NOME:</label>
-    <input type="text" [(ngModel)]="produto.nome" id="nome">
-    <br />
+        <button class="btn btn-primary" (click)="cadastrarProduto()">CADASTRAR</button>
+    </div>
 
-    <label for="preco">PRECO:</label>
-    <input type="number" [(ngModel)]="produto.preco" id="preco">
-    <br />
-
-    <button (click)="cadastrarProduto()">CADASTRAR</button>
+    {{produto | json}}
+    <ul>
+        @for(prod of listProdutos; track prod.id) {
+            <li>
+                {{prod | json}}
+            </li>
+        }
+        @empty {
+            <p>Lista de produtos vazia!</p>
+        }
+    </ul>
 </div>
-
-{{produto | json}}
-<ul>
-    @for(prod of listProdutos; track prod.id) {
-        <li>
-            {{prod | json}}
-        </li>
-    }
-    @empty {
-        <h4>Lista de produtos vazia!</h4>
-    }
-</ul>
